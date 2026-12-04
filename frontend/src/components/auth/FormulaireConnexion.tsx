@@ -2,7 +2,8 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { Archive, Loader2 } from "lucide-react";
+import Image from "next/image";
+import { Loader2 } from "lucide-react";
 import { api, ErreurApi } from "@/lib/api";
 import { useAuth } from "@/stores/auth";
 import { Button } from "@/components/ui/button";
@@ -39,9 +40,15 @@ export function FormulaireConnexion() {
   return (
     <form onSubmit={soumettre} className="w-full max-w-sm space-y-5 rounded-xl bg-white p-8 shadow-2xl">
       <div className="flex flex-col items-center gap-2 text-center">
-        <div className="rounded-full bg-primaire-clair p-3 text-primaire">
-          <Archive className="h-6 w-6" />
-        </div>
+        <Image
+          src="/logo-archivage.png"
+          alt="Logo Archivage"
+          width={80}
+          height={80}
+          priority
+          unoptimized
+          className="h-20 w-20 rounded-2xl shadow-md"
+        />
         <h1 className="text-xl font-semibold">Archivage</h1>
         <p className="text-sm text-slate-500">Connectez-vous pour accéder aux archives</p>
       </div>

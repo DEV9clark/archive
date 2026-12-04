@@ -1,8 +1,9 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Archive, BarChart3, FolderTree, ScrollText, Search, ShieldCheck, Trash2, Users } from "lucide-react";
+import { BarChart3, FolderTree, ScrollText, Search, ShieldCheck, Trash2, Users } from "lucide-react";
 import { usePeut } from "@/stores/auth";
 import { cn } from "@/lib/utils";
 
@@ -37,7 +38,15 @@ export function Sidebar() {
   return (
     <aside className="hidden w-60 shrink-0 flex-col bg-slate-900 px-3 py-5 md:flex">
       <Link href="/explorateur" className="mb-8 flex items-center gap-2 px-3 font-semibold text-white">
-        <Archive className="h-5 w-5 text-accent" /> Archivage
+        <Image
+          src="/logo-archivage.png"
+          alt=""
+          width={32}
+          height={32}
+          unoptimized
+          className="h-8 w-8 rounded-lg"
+        />
+        Archivage
       </Link>
       <nav className="space-y-1">{liens.map(rendu)}</nav>
       {admin.some((l) => l.visible) && (
