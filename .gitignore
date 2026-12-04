@@ -13,7 +13,11 @@
 !/backend/storage/framework/views/.gitkeep
 !/backend/storage/logs/.gitkeep
 !/backend/storage/app/archives/.gitkeep
+# Caches Laravel générés sur chaque machine (config.php contient les secrets du .env !)
+/backend/bootstrap/cache/*
 !/backend/bootstrap/cache/.gitkeep
+# Lien créé par « php artisan storage:link », propre à chaque machine
+/backend/public/storage
 
 # ── Next.js 16 / Node 20 ───────────────────────────────────────────────────
 /frontend/node_modules/
@@ -22,6 +26,7 @@
 /frontend/build/
 /frontend/.turbo/
 /frontend/.tsbuildinfo
+/frontend/tsconfig.tsbuildinfo
 /frontend/coverage/
 !/frontend/.gitkeep
 !/frontend/public/.gitkeep

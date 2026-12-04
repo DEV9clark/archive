@@ -51,6 +51,8 @@ Le script `scripts/install.sh` :
 | archiviste@archivage.local | password | `archiviste` | district Dakar |
 | lecteur@archivage.local | password | `lecteur` | assemblée Almadies |
 
+> Le mot de passe `password` n'existe qu'en local (`APP_ENV=local` ou `testing`). Sur un serveur, `AfriqueSeeder` donne à chaque compte créé un mot de passe aléatoire, affiché **une seule fois** dans la console au moment du `db:seed` : note-le aussitôt.
+
 Rôles disponibles (du plus large au plus restreint) : `admin`, `admin-continental`, `admin-national`, `admin-district`, `archiviste`, `lecteur`. Un admin délégué ne gère que des comptes de rang inférieur, sur des sous-périmètres du sien.
 
 ## Architecture

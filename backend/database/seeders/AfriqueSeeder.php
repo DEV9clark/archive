@@ -12,13 +12,18 @@ use App\Services\StockageService;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Seeder;
 use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Str;
 
 /**
  * Jeu de démonstration : Afrique → Sénégal / Côte d'Ivoire / Mali → districts.
  * Chaque territoire (continent, nation, district) a ses départements de bureau,
  * chaque district ses assemblées ; dossiers, sous-dossiers et quelques
- * documents texte sous les deux. Plus les 5 comptes de démo du README
- * (mot de passe : `password`).
+ * documents texte sous les deux. Plus les 5 comptes de démo du README.
+ *
+ * Mot de passe des comptes de démo : `password` en local et en test uniquement.
+ * Sur un serveur (staging, production…), chaque compte créé reçoit un mot de passe
+ * aléatoire, affiché une seule fois dans la console : un serveur accessible depuis
+ * Internet ne doit jamais avoir de compte admin avec un mot de passe connu.
  */
 class AfriqueSeeder extends Seeder
 {
@@ -130,17 +135,30 @@ class AfriqueSeeder extends Seeder
             ['lecteur@archivage.local',    'Lecteur Almadies',        'lecteur',           $noeuds['Dakar/Almadies']],
         ];
 
+        $motDePasseConnu = app()->environment('local', 'testing');
+        $crees = [];
+
         foreach ($comptes as [$email, $nom, $role, $perimetre]) {
+            $motDePasse = $motDePasseConnu ? 'password' : Str::password(20, symbols: false);
             $user = Utilisateur::firstOrCreate(
                 ['email' => $email],
-                ['nom_complet' => $nom, 'mot_de_passe' => 'password', 'actif' => true],
+                ['nom_complet' => $nom, 'mot_de_passe' => $motDePasse, 'actif' => true],
             );
             $user->syncRoles([$role]);
+
+            if ($user->wasRecentlyCreated) {
+                $crees[] = [$email, $motDePasse];
+            }
 
             if ($perimetre && ! $user->perimetres()->exists()) {
                 $perimetre->refresh();
                 $user->perimetres()->create(['nom' => $perimetre->nom, 'chemin' => $perimetre->chemin]);
             }
+        }
+
+        if ($crees && ! $motDePasseConnu) {
+            $this->command?->warn('Comptes de démo créés. Notez ces mots de passe : ils ne seront plus affichés.');
+            $this->command?->table(['E-mail', 'Mot de passe'], $crees);
         }
     }
 }
